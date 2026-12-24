@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File &amp; Image Converter — free, private, no limit</title>
+<meta name="description" content="Convert and edit images and files in your browser: resize, compress to a target size, crop, OCR, CSV/JSON/Markdown, PDF and ZIP tools. No upload, no size limit.">
+<script>(function(){try{var t=localStorage.getItem('fic-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}})();</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-top">
+    <div>
+      <h1 id="appTitle">🖼️📄 File &amp; Image Converter</h1>
+      <p id="appSub">Everything runs in your browser. Your files never leave this device.</p>
+      <div class="badges">
+        <span class="badge">🔒 Private</span><span class="badge">🚫 No upload</span>
+        <span class="badge">♾️ No size / page limit</span><span class="badge">📱 Mobile friendly</span>
+      </div>
+    </div>
+    <div class="toggles">
+      <button id="langBtn" class="toggle" type="button">বাংলা</button>
+      <button id="themeBtn" class="toggle" type="button">🌙 Dark</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Step 1: choose Image or File -->
+  <section id="chooseStep">
+    <h2 class="step-title" data-i18n="choose">What do you want to work with?</h2>
+    <div class="big-cards">
+      <button class="big-card img" id="chooseImage" type="button">
+        <span class="big-icon">🖼️</span>
+        <span class="big-name" data-i18n="image">Image</span>
+        <span class="big-desc" data-i18n="imageDesc">Resize, compress to a target KB/MB, crop, filters, watermark, format, OCR…</span>
+      </button>
+      <button class="big-card file" id="chooseFile" type="button">
+        <span class="big-icon">📄</span>
+        <span class="big-name" data-i18n="file">File</span>
+        <span class="big-desc" data-i18n="fileDesc">CSV ↔ JSON, Markdown, text → PDF, PDF tools, ZIP, code/text files…</span>
+      </button>
+    </div>
+    <p class="note" data-i18n="honest">Honest note: Word/Excel → PDF and PDF → Word do not work reliably in a browser, so they are not faked here. Background removal is also left out — free browser versions cut poorly.</p>
+  </section>
+
+  <!-- Step 2: tool grid -->
+  <section id="toolsStep" hidden>
+    <div class="step-head">
+      <button class="back" id="backToChoose" type="button">← <span data-i18n="change">Change Image / File</span></button>
+      <h2 class="step-title" id="toolsTitle"></h2>
+    </div>
+    <div class="grid" id="toolGrid"></div>
+  </section>
+
+  <!-- Step 3: one tool panel -->
+  <section id="panelStep" hidden>
+    <div class="step-head">
+      <button class="back" id="backToTools" type="button">← <span data-i18n="allTools">All tools</span></button>
+      <h2 class="step-title" id="panelTitle"></h2>
+    </div>
+    <div class="panel">
+      <div id="drop" class="drop" tabindex="0">
+        <input type="file" id="fileInput" hidden>
+        <div class="drop-icon">📂</div>
+        <div id="dropText">Drop file(s) here or click to choose</div>
+        <div id="fileInfo" class="file-info"></div>
+      </div>
+      <div id="options" class="options"></div>
+      <div class="actions">
+        <button id="runBtn" class="run" type="button">Convert &amp; Download</button>
+        <span id="status" class="status" role="status"></span>
+      </div>
+      <div id="result" class="result" hidden>
+        <div id="resultInfo"></div>
+        <img id="preview" alt="" hidden>
+        <pre id="textPreview" hidden></pre>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>Free &amp; private — processing happens on your device. Very large files are limited only by your device memory. OCR downloads its language data once, then reads the image locally.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

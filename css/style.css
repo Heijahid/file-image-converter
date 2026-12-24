@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{--bg:#f4f6fb;--surface:#fff;--text:#17203a;--muted:#5b6b8c;--border:#dbe2f0;--accent:#2563eb;--shadow:0 10px 30px rgba(23,32,58,.10)}
+html[data-theme="dark"]{--bg:#0d1220;--surface:#171f33;--text:#eef2ff;--muted:#a5b3d4;--border:#2a3757;--accent:#60a5fa;--shadow:0 10px 30px rgba(0,0,0,.45)}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Hind Siliguri",sans-serif;background:var(--bg);color:var(--text);transition:background .25s,color .25s}
+.hero{background:linear-gradient(120deg,#6d28d9,#2563eb 55%,#06b6d4);color:#fff;padding:28px 20px 34px}
+.hero-top{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4.5vw,40px)}
+.hero p{margin:0 0 14px;opacity:.92}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.toggles{display:flex;gap:8px;align-items:flex-start}
+.toggle{background:#fff;color:#17203a;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+main{max-width:1080px;margin:auto;padding:26px 16px 10px}
+.step-title{font-size:clamp(20px,3vw,27px);margin:6px 0 18px}
+.big-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.big-card{border:0;border-radius:24px;padding:38px 24px;color:#fff;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;display:flex;flex-direction:column;gap:10px}
+.big-card:hover{transform:translateY(-4px)}
+.big-card.img{background:linear-gradient(135deg,#f97316,#ec4899)}
+.big-card.file{background:linear-gradient(135deg,#2563eb,#7c3aed)}
+.big-icon{font-size:56px}.big-name{font-size:34px;font-weight:800}.big-desc{opacity:.94;line-height:1.5}
+.note{color:var(--muted);line-height:1.6;margin-top:20px}
+.step-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{border:0;border-radius:20px;padding:22px 18px;color:#fff;text-align:left;cursor:pointer;box-shadow:var(--shadow);transition:transform .15s;display:flex;flex-direction:column;gap:7px;min-height:138px}
+.card:hover{transform:translateY(-3px)}
+.card .icon{font-size:32px}.card .name{font-size:19px;font-weight:800}.card .desc{font-size:13.5px;opacity:.93;line-height:1.45}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:22px;box-shadow:var(--shadow)}
+.drop{border:2.5px dashed var(--border);border-radius:18px;padding:30px 16px;text-align:center;cursor:pointer;color:var(--muted)}
+.drop.over{border-color:var(--accent);color:var(--accent)}
+.drop-icon{font-size:40px}.file-info{margin-top:10px;color:var(--text);font-weight:600;word-break:break-all}
+.options{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin:20px 0}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600}
+.field small{color:var(--muted);font-weight:400}
+.field input,.field select,.field textarea{padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font:inherit}
+.field.check{flex-direction:row;align-items:center;gap:10px;padding-top:26px}
+.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.run{background:linear-gradient(120deg,#2563eb,#7c3aed);color:#fff;border:0;border-radius:14px;padding:14px 26px;font-size:16px;font-weight:800;cursor:pointer}
+.run:disabled{opacity:.55;cursor:wait}
+.status{color:var(--muted);font-weight:600}
+.result{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.result img{max-width:100%;max-height:420px;border-radius:14px;margin-top:12px}
+.result pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;max-height:340px;overflow:auto}
+footer{max-width:1080px;margin:auto;padding:18px 16px 34px;color:var(--muted);font-size:13.5px;line-height:1.6}
+@media(max-width:640px){.big-cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.card{min-height:122px;padding:16px 13px}.card .name{font-size:16px}}
